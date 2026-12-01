@@ -40,6 +40,10 @@ button{font:inherit;color:inherit}
 .env-tap::before{content:'';position:absolute;inset:0;border-radius:50px;border:1px solid rgba(169,214,245,.5);animation:envpulse 2s ease-out infinite}
 @keyframes envpulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.26);opacity:0}}
 
+#reveal-screen{position:fixed;inset:0;z-index:8990;background:#0B1530;opacity:0;visibility:hidden;pointer-events:none;overflow:hidden}
+#reveal-screen.is-on{visibility:visible}
+#revealImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+#reveal-veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(11,21,48,0) 55%,rgba(11,21,48,.55) 100%)}
 /* Cielo: lluvia de estrellas y lunas */
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;perspective:600px}
 #sky img{position:absolute;top:-70px;left:0;display:block}
@@ -382,6 +386,8 @@ display:inline-block;padding:.22em .45em;margin:-.22em -.45em;line-height:1.25;b
   <video id="envVideo" src="sobre-apertura.mp4?v=4" muted playsinline preload="auto" poster="sobre.jpg?v=4"></video>
   <div class="env-tap" id="envTap">Toca para abrir</div>
 </div>
+
+<div id="reveal-screen" aria-hidden="true"><img id="revealImg" src="sobre-foto.jpg?v=1" alt="Aylin"><div id="reveal-veil"></div></div>
 
 <main class="wrap" id="contenido">
   <section id="hero">
@@ -730,6 +736,8 @@ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   gsap.fromTo(tap,{opacity:0},{opacity:1,duration:.8,delay:.8});
   function finish(){
     if(done)return;done=true;wrap.style.visibility='visible';
+    var rv=document.getElementById('reveal-screen'),ri=document.getElementById('revealImg');
+    if(rv){rv.classList.add('is-on');gsap.fromTo(rv,{opacity:0},{opacity:1,duration:.55,ease:'power2.out'});gsap.fromTo(ri,{scale:1.14},{scale:1,duration:4.2,ease:'power1.out'});gsap.to(rv,{opacity:0,duration:1,delay:2.9,ease:'power2.inOut',onComplete:function(){rv.style.display='none';}});}
     gsap.to(scr,{opacity:0,duration:.6,ease:'power2.inOut',onComplete:function(){scr.style.display='none';initMain();}});
   }
   function onTap(e){
@@ -779,7 +787,7 @@ function initAutoScroll(){
     raf=requestAnimationFrame(step);
   }
   evs.forEach(function(e){addEventListener(e,stop,{capture:true,passive:true});});
-  setTimeout(function(){if(stopped)return;own=scrollY;addEventListener('scroll',onS,{passive:true});raf=requestAnimationFrame(step);},2500);
+  setTimeout(function(){if(stopped)return;own=scrollY;addEventListener('scroll',onS,{passive:true});raf=requestAnimationFrame(step);},4600);
 }
 
 /* Menú */
@@ -815,7 +823,7 @@ function initMain(){
   if(RM){document.getElementById('giftCard').classList.add('in');document.getElementById('giftCard2').classList.add('in');return;}
 
   /* Al terminar de abrir el sobre: primero la luna, después el nombre de Aylin */
-  gsap.fromTo('.hero-xv,.hero-name,.hero-last,.hero-date',{y:26,opacity:0},{y:0,opacity:1,duration:1.1,ease:'power2.out',stagger:.4,delay:.9,clearProps:'opacity,transform'});
+  gsap.fromTo('.hero-xv,.hero-name,.hero-last,.hero-date',{y:26,opacity:0},{y:0,opacity:1,duration:1.1,ease:'power2.out',stagger:.4,delay:3.2,clearProps:'opacity,transform'});
 
   /* Hero al hacer scroll */
   gsap.fromTo('#heroText',{y:0,opacity:1,filter:'blur(0px)'},{y:-110,opacity:0,filter:'blur(10px)',ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom 35%',scrub:true}});
