@@ -42,7 +42,7 @@ button{font:inherit;color:inherit}
 
 #reveal-screen{position:fixed;inset:0;z-index:8990;background:#0B1530;opacity:0;visibility:hidden;pointer-events:none;overflow:hidden}
 #reveal-screen.is-on{visibility:visible}
-#revealImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+#revealImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%}
 #reveal-veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(11,21,48,0) 55%,rgba(11,21,48,.55) 100%)}
 /* Cielo: lluvia de estrellas y lunas */
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;perspective:600px}
@@ -290,7 +290,7 @@ display:inline-block;padding:.22em .45em;margin:-.22em -.45em;line-height:1.25;b
 .glx-card:focus-visible{outline:none}
 .glx-card:focus-visible .glx-photo{border-color:#F2FAFF;box-shadow:0 0 0 3px #80D0FF}
 .glx-photo{position:absolute;inset:0;overflow:hidden;border-radius:14px;border:1.5px solid rgba(169,214,245,.55);background:#13234F;box-shadow:0 14px 34px rgba(4,9,24,.6)}
-.glx-photo img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.glx-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 6%;pointer-events:none}
 .glx-reflect{position:absolute;left:0;right:0;top:calc(100% + 6px);height:46%;overflow:hidden;border-radius:14px 14px 0 0;pointer-events:none}
 .glx-reflect img{position:absolute;left:0;top:0;display:block;width:100%;height:217.4%;object-fit:cover;transform:scaleY(-1)}
 .glx-reflect::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(11,21,48,.62) 0%,rgba(11,21,48,.88) 55%,#0B1530 100%)}
