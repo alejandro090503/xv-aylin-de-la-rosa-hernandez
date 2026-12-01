@@ -41,7 +41,10 @@ button{font:inherit;color:inherit}
 @keyframes envpulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.26);opacity:0}}
 
 
-.hero-loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.hero-drift.is-video{animation:none;transform:none}
+#hero .hero-bg{inset:-9% 0}
+.hero-loop{position:absolute;left:0;right:0;top:7.6%;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
+.hero-drift.is-video{background:#0B1530!important}
 @media(prefers-reduced-motion:reduce){.hero-loop{display:none}}
 /* Cielo: lluvia de estrellas y lunas */
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;perspective:600px}
@@ -388,7 +391,7 @@ display:inline-block;padding:.22em .45em;margin:-.22em -.45em;line-height:1.25;b
 
 <main class="wrap" id="contenido">
   <section id="hero">
-    <div class="hero-bg"><i class="hero-drift"><video class="hero-loop" src="portada-loop.mp4?v=1" poster="portada-ilustracion.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></i></div>
+    <div class="hero-bg"><i class="hero-drift is-video"><video class="hero-loop" src="portada-loop.mp4?v=2" poster="portada-ilustracion.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></i></div>
     <div class="hero-glints"><i></i><i></i><i></i></div>
     <div class="hero-lens"></div>
     <div class="hero-dust" id="heroDust"></div>
