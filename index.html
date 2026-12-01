@@ -89,7 +89,7 @@ display:inline-block;padding:.22em .45em;margin:-.22em -.45em;line-height:1.25;b
 /* Hero */
 #hero{height:100vh;height:100dvh;min-height:620px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;text-align:center}
 .hero-bg{position:absolute;inset:-14% 0;overflow:hidden;background:var(--surface)}
-.hero-drift{position:absolute;inset:0;background:url('portada.jpg?v=2') center/cover no-repeat;transform-origin:50% 20%;animation:heroDrift 20s ease-in-out infinite alternate}
+.hero-drift{position:absolute;inset:0;background:url('portada.jpg?v=3') center/cover no-repeat;transform-origin:50% 20%;animation:heroDrift 20s ease-in-out infinite alternate}
 .moon-glow{position:absolute;left:50%;top:20%;height:46%;aspect-ratio:1;transform:translate(-50%,-50%);mix-blend-mode:screen;pointer-events:none}
 .moon-glow b{position:absolute;border-radius:50%;display:block}
 .mg-far{inset:0;background:radial-gradient(circle closest-side,rgba(128,208,255,0) 21%,rgba(128,208,255,.4) 31%,rgba(128,190,255,.2) 45%,rgba(120,150,255,.07) 70%,rgba(120,150,255,0) 100%);opacity:.6;animation:moonFar 9s ease-in-out infinite}
@@ -116,7 +116,7 @@ display:inline-block;padding:.22em .45em;margin:-.22em -.45em;line-height:1.25;b
 .hero-dust span{position:absolute;bottom:-8px;border-radius:50%;background:#DDF1FF;animation:dustUp linear infinite}
 @keyframes dustUp{0%{transform:translateY(0);opacity:0}15%{opacity:.7}50%{opacity:.3}85%{opacity:.65}100%{transform:translateY(-92vh);opacity:0}}
 .hero-vign{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(6,12,32,.52) 100%);pointer-events:none}
-.hero-veil{position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(to bottom,rgba(11,21,48,0),rgba(11,21,48,.72) 52%,#0B1530 100%);pointer-events:none}
+.hero-veil{position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(to bottom,rgba(11,21,48,0),rgba(11,21,48,.82) 46%,#0B1530 100%);pointer-events:none}
 .hero-content{position:relative;z-index:2;padding:0 22px 110px;width:100%}
 .hero-xv{display:block;font-family:'Jost',sans-serif;font-weight:600;font-size:16px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-light);margin-bottom:10px}
 .hero-name{display:block;font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(72px,21vw,88px);line-height:1.1}
@@ -385,7 +385,7 @@ display:inline-block;padding:.22em .45em;margin:-.22em -.45em;line-height:1.25;b
 
 <main class="wrap" id="contenido">
   <section id="hero">
-    <div class="hero-bg"><i class="hero-drift"><span class="moon-glow" aria-hidden="true"><b class="mg-far"></b><b class="mg-near"></b><b class="mg-rim"></b><b class="mg-disc"></b></span></i></div>
+    <div class="hero-bg"><i class="hero-drift"></i></div>
     <div class="hero-glints"><i></i><i></i><i></i></div>
     <div class="hero-lens"></div>
     <div class="hero-dust" id="heroDust"></div>
@@ -413,7 +413,7 @@ display:inline-block;padding:.22em .45em;margin:-.22em -.45em;line-height:1.25;b
   <section class="sec" id="retrato">
     <div class="ink-bg flip d2" aria-hidden="true"><i style="background-image:url('ink/ink-oval.webp')"></i></div><img class="ad n tr" src="adornos/luna.png" alt="" aria-hidden="true" onerror="this.remove()"><img class="ad b bl" src="adornos/constelacion.png" alt="" aria-hidden="true" onerror="this.remove()">
     <span class="eyebrow fx">La Festejada</span>
-    <div class="portrait fx"><img class="ph" src="retrato.jpg" alt="Retrato de Aylin"></div>
+    <div class="portrait fx"><img class="ph" src="retrato.jpg?v=3" alt="Retrato de Aylin"></div>
     <h2 class="fx-title"><span class="name-serif foil-text">Aylin</span></h2>
   </section>
 
@@ -678,7 +678,7 @@ display:inline-block;padding:.22em .45em;margin:-.22em -.45em;line-height:1.25;b
 
   <footer id="footer">
     <div class="ink-bg d2" aria-hidden="true"><i style="background-image:url('ink/ink-hero.webp')"></i></div><img class="ad n tr" src="adornos/luna-estrellas.png" alt="" aria-hidden="true" onerror="this.remove()"><img class="ad b bl" src="adornos/destello.png" alt="" aria-hidden="true" onerror="this.remove()">
-    <img class="foot-photo fx" src="footer-foto.jpg" alt="Foto de Aylin">
+    <img class="foot-photo fx" src="footer-foto.jpg?v=3" alt="Foto de Aylin">
     <p class="lead fx">Gracias por acompañarme en este momento tan especial de mi vida.</p>
     <p class="data fx" style="margin-top:14px">Con mucho cariño,</p>
     <p class="fx"><span class="foot-sign foil-text">Aylin</span></p>
@@ -1016,14 +1016,13 @@ function initMain(){
 <script>
 (function(){
   var GLX_FOTOS = [
-    {src:'foto1.jpg', full:'full-1.jpg', alt:'Foto de Aylin'},
-    {src:'foto2.jpg', full:'full-2.jpg', alt:'Foto de Aylin'},
-    {src:'foto3.jpg', full:'full-3.jpg', alt:'Foto de Aylin'},
-    {src:'foto4.jpg', full:'full-4.jpg', alt:'Foto de Aylin'},
-    {src:'foto5.jpg', full:'full-5.jpg', alt:'Foto de Aylin'},
-    {src:'foto6.jpg', full:'full-6.jpg', alt:'Foto de Aylin'},
-    {src:'foto7.jpg', full:'full-7.jpg', alt:'Foto de Aylin'},
-    {src:'foto8.jpg', full:'full-8.jpg', alt:'Foto de Aylin'}
+    {src:'foto1.jpg?v=3', full:'full-1.jpg?v=3', alt:'Foto de Aylin'},
+    {src:'foto2.jpg?v=3', full:'full-2.jpg?v=3', alt:'Foto de Aylin'},
+    {src:'foto3.jpg?v=3', full:'full-3.jpg?v=3', alt:'Foto de Aylin'},
+    {src:'foto4.jpg?v=3', full:'full-4.jpg?v=3', alt:'Foto de Aylin'},
+    {src:'foto5.jpg?v=3', full:'full-5.jpg?v=3', alt:'Foto de Aylin'},
+    {src:'foto6.jpg?v=3', full:'full-6.jpg?v=3', alt:'Foto de Aylin'},
+    {src:'foto7.jpg?v=3', full:'full-7.jpg?v=3', alt:'Foto de Aylin'}
   ];
 
   var stage = document.getElementById('glx-stage');
